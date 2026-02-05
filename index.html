@@ -1,0 +1,3154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HimaxBook Pro - Highlights Demo</title>
+
+    <!-- Apple CSS -->
+    <link rel="stylesheet" href="https://www.apple.com/v/ac/includes/campaigns-seasonal/vday-2026/a/built/styles/overview.built.css" type="text/css" />
+    <link rel="stylesheet" href="https://www.apple.com/v/macbook-pro/av/built/styles/overview.built.css" type="text/css" />
+
+    <!-- Apple JS -->
+    <script src="https://www.apple.com/v/macbook-pro/av/built/scripts/overview/head.built.js" type="text/javascript" charset="utf-8"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .visuallyhidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .section-hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Hero Video/Media - Full background */
+        .hero-media-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video {
+            width: auto;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+        }
+
+        .hero-fallback-image {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .hero-video.ended + .hero-fallback-image,
+        .hero-video.hidden + .hero-fallback-image {
+            opacity: 1;
+        }
+
+        /* Hero Content Overlay */
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0 64px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 2;
+        }
+
+        @media (max-width: 1068px) {
+            .hero-content {
+                padding: 0 40px 50px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .hero-content {
+                padding: 0 20px 30px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 24px;
+            }
+        }
+
+        /* Hero Text - Bottom Left */
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .hero-eyebrow {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.19;
+            letter-spacing: 0.011em;
+            color: #f5f5f7;
+            margin-bottom: 4px;
+        }
+
+        .hero-headline {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -0.003em;
+            /* 渐变文字效果 - 青蓝到浅蓝 */
+            background: linear-gradient(180deg, #b1f3f2 0%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 1068px) {
+            .hero-eyebrow {
+                font-size: 19px;
+            }
+            .hero-headline {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .hero-eyebrow {
+                font-size: 17px;
+            }
+            .hero-headline {
+                font-size: 28px;
+            }
+        }
+
+        /* Hero CTA - Bottom Right */
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 12px 12px 12px 20px;
+            border-radius: 980px;
+        }
+
+        .hero-pricing {
+            font-size: 14px;
+            line-height: 1.43;
+            color: #f5f5f7;
+            white-space: nowrap;
+        }
+
+        .hero-pricing a {
+            color: #2997ff;
+            text-decoration: none;
+        }
+
+        .hero-buy-btn {
+            display: inline-block;
+            background: #0071e3;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 980px;
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .hero-buy-btn:hover {
+            background: #0077ed;
+        }
+
+        @media (max-width: 734px) {
+            .hero-cta {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* Section Highlights */
+        .section-highlights {
+            padding: 80px 0 120px;
+            background-color: #161617;
+        }
+
+        .section-header {
+            padding: 0 64px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-header-headline {
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+            color: #f5f5f7;
+        }
+
+        @media (max-width: 1068px) {
+            .section-header-headline {
+                font-size: 48px;
+            }
+            .section-header {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .section-header-headline {
+                font-size: 32px;
+            }
+            .section-header {
+                padding: 0 20px;
+            }
+        }
+
+        /* Media Gallery */
+        .media-gallery-wrapper {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .media-gallery-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card-set {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            /* Center first card: padding = (viewport - card width) / 2 */
+            padding-left: calc((100vw - 980px) / 2);
+            padding-right: calc((100vw - 980px) / 2);
+        }
+
+        @media (max-width: 1068px) {
+            .card-set {
+                padding-left: calc((100vw - 692px) / 2);
+                padding-right: calc((100vw - 692px) / 2);
+            }
+        }
+
+        @media (max-width: 734px) {
+            .card-set {
+                padding-left: calc((100vw - 87.5vw) / 2);
+                padding-right: calc((100vw - 87.5vw) / 2);
+            }
+        }
+
+        .card-container {
+            flex: 0 0 auto;
+            width: 980px;
+            height: 560px;
+            border-radius: 28px;
+            overflow: hidden;
+            scroll-snap-align: center;
+        }
+
+        @media (max-width: 1068px) {
+            .card-container {
+                width: 692px;
+                height: 460px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .card-container {
+                width: 87.5vw;
+                height: 400px;
+                border-radius: 20px;
+            }
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: #1d1d1f;
+            overflow: hidden;
+        }
+
+        .media-block {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-block img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .caption-container {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            z-index: 2;
+            max-width: 380px;
+        }
+
+        @media (max-width: 734px) {
+            .caption-container {
+                top: 28px;
+                left: 28px;
+                max-width: 260px;
+            }
+        }
+
+        .caption {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.21;
+            letter-spacing: 0.009em;
+            color: #f5f5f7;
+        }
+
+        @media (max-width: 734px) {
+            .caption {
+                font-size: 19px;
+            }
+        }
+
+        .caption .footnote {
+            font-size: 14px;
+            vertical-align: super;
+        }
+
+        .caption .footnote a {
+            color: #2997ff;
+            text-decoration: none;
+        }
+
+        /* Battery card light theme */
+        .media-gallery-item-battery .card {
+            background: #fbfbfd;
+        }
+
+        .media-gallery-item-battery .caption {
+            color: #1d1d1f;
+        }
+
+        .media-gallery-item-battery .footnote a {
+            color: #06c;
+        }
+
+        /* Battery card zoom-in animation */
+        .media-gallery-item-battery .media-block img {
+            transform: scale(1.15);
+            transition: none;
+        }
+
+        .media-gallery-item-battery.active .media-block img {
+            animation: battery-zoom-in 5s ease-out forwards;
+        }
+
+        @keyframes battery-zoom-in {
+            from {
+                transform: scale(1.15);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Gallery Controls - At bottom of section */
+        .gallery-controls-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            padding-bottom: 20px;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Control Element Wrappers */
+        .control-element {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-background {
+            position: absolute;
+            inset: 0;
+            background: #2d2d2d;
+            border-radius: 980px;
+            z-index: 0;
+        }
+
+        /* Dot Navigation */
+        .dotnav-wrapper {
+            position: relative;
+        }
+
+        .dotnav {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            padding: 18px 24px;
+        }
+
+        .dotnav-items {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dotnav-item {
+            position: relative;
+        }
+
+        .dotnav-link {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.32);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .dotnav-link:hover {
+            background: rgba(255, 255, 255, 0.56);
+        }
+
+        .dotnav-link.current {
+            width: 28px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Play/Pause Button */
+        .play-pause-wrapper {
+            position: relative;
+            width: 56px;
+            height: 56px;
+        }
+
+        .play-pause-button {
+            position: relative;
+            z-index: 1;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-pause-wrapper:hover .control-background {
+            background: #3a3a3c;
+        }
+
+        .play-pause-button svg {
+            width: 56px;
+            height: 56px;
+            fill: rgba(255, 255, 255, 0.8);
+        }
+
+        .play-pause-button .pause-icon,
+        .play-pause-button .replay-icon {
+            display: none;
+        }
+
+        .play-pause-button.playing .play-icon {
+            display: none;
+        }
+
+        .play-pause-button.playing .pause-icon {
+            display: block;
+        }
+
+        /* Chip video styling */
+        .media-gallery-item-chip .media-block {
+            position: relative;
+        }
+
+        .media-gallery-item-chip .chip-video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+        }
+
+        .media-gallery-item-chip .chip-fallback {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .media-gallery-item-chip .chip-video.ended + .chip-fallback,
+        .media-gallery-item-chip .chip-video.hidden + .chip-fallback {
+            opacity: 1;
+        }
+
+        /* Progress bar animation for active dot */
+        .dotnav-link.current {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dotnav-link.current::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+        }
+
+        .dotnav-link.current.animating::after {
+            animation: progress-fill var(--autoplay-duration, 5s) linear forwards;
+        }
+
+        @keyframes progress-fill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* ===== MACOS SECTION ===== */
+        .section-macos {
+            background: #000;
+            color: #f5f5f7;
+        }
+
+        /* Text Over Media Header */
+        .macos-header {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .macos-header-media {
+            position: absolute;
+            z-index: 0;
+            /* Start smaller with rounded corners */
+            width: 60%;
+            height: 60%;
+            border-radius: 40px;
+            overflow: hidden;
+            transition: width 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        height 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+                        border-radius 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* Expanded state - full screen */
+        .macos-header.expanded .macos-header-media {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+        }
+
+        @media (max-width: 734px) {
+            .macos-header-media {
+                width: 80%;
+                height: 50%;
+                border-radius: 24px;
+            }
+        }
+
+        .macos-header-media video,
+        .macos-header-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .macos-header-media .fallback-image {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .macos-header-media video.ended + .fallback-image {
+            opacity: 1;
+        }
+
+        .macos-header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .macos-eyebrow {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.17;
+            letter-spacing: 0.009em;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .macos-headline {
+            font-size: 80px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+            color: #f5f5f7;
+        }
+
+        @media (max-width: 1068px) {
+            .macos-eyebrow {
+                font-size: 21px;
+            }
+            .macos-headline {
+                font-size: 64px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .macos-eyebrow {
+                font-size: 17px;
+            }
+            .macos-headline {
+                font-size: 40px;
+            }
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        /* macOS Intro Text */
+        .macos-intro {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .macos-intro-text {
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.38;
+            letter-spacing: 0.011em;
+            color: #86868b;
+            margin-bottom: 20px;
+        }
+
+        .macos-intro-text .highlight {
+            color: #f5f5f7;
+        }
+
+        .macos-intro-link {
+            font-size: 21px;
+            font-weight: 600;
+            color: #2997ff;
+            text-decoration: none;
+        }
+
+        .macos-intro-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 734px) {
+            .macos-intro-text,
+            .macos-intro-link {
+                font-size: 17px;
+            }
+            .macos-intro {
+                padding: 60px 20px;
+            }
+        }
+
+        /* macOS Gallery */
+        .macos-gallery {
+            padding: 0 0 100px;
+            background: #161617;
+        }
+
+        .macos-gallery-scroll {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .macos-gallery-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .macos-gallery-items {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            padding: 40px calc((100vw - 980px) / 2);
+        }
+
+        @media (max-width: 1068px) {
+            .macos-gallery-items {
+                padding: 40px calc((100vw - 692px) / 2);
+            }
+        }
+
+        @media (max-width: 734px) {
+            .macos-gallery-items {
+                padding: 30px 20px;
+            }
+        }
+
+        .macos-gallery-item {
+            flex: 0 0 auto;
+            scroll-snap-align: center;
+        }
+
+        .macos-gallery-item.wide {
+            width: 640px;
+        }
+
+        .macos-gallery-item:not(.wide) {
+            width: 400px;
+        }
+
+        @media (max-width: 1068px) {
+            .macos-gallery-item.wide {
+                width: 520px;
+            }
+            .macos-gallery-item:not(.wide) {
+                width: 340px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .macos-gallery-item.wide,
+            .macos-gallery-item:not(.wide) {
+                width: 85vw;
+            }
+        }
+
+        .macos-card-caption {
+            padding: 0 0 16px;
+        }
+
+        .macos-card-caption h3 {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.21;
+            color: #f5f5f7;
+            margin-bottom: 8px;
+        }
+
+        .macos-card-caption p {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.43;
+            color: #86868b;
+        }
+
+        .macos-card {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            position: relative;
+            background: #1d1d1f;
+        }
+
+        .macos-card img,
+        .macos-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Card Play Button */
+        .macos-card-play-btn {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.56);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: background 0.3s ease;
+        }
+
+        .macos-card-play-btn:hover {
+            background: rgba(0, 0, 0, 0.72);
+        }
+
+        .macos-card-play-btn svg {
+            width: 36px;
+            height: 36px;
+            fill: rgba(255, 255, 255, 0.9);
+        }
+
+        .macos-card-play-btn .pause-icon {
+            display: none;
+        }
+
+        .macos-card-play-btn.playing .play-icon {
+            display: none;
+        }
+
+        .macos-card-play-btn.playing .pause-icon {
+            display: block;
+        }
+
+        /* ===== CONNECTIVITY SECTION ===== */
+        .section-connectivity {
+            background: #000;
+            color: #f5f5f7;
+            padding: 100px 0;
+        }
+
+        .connectivity-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 64px;
+        }
+
+        @media (max-width: 1068px) {
+            .connectivity-content {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .connectivity-content {
+                padding: 0 20px;
+            }
+            .section-connectivity {
+                padding: 60px 0;
+            }
+        }
+
+        .connectivity-header {
+            max-width: 700px;
+        }
+
+        .connectivity-eyebrow {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.17;
+            letter-spacing: 0.009em;
+            color: #f5f5f7;
+            margin-bottom: 0;
+        }
+
+        .connectivity-headline {
+            font-size: 80px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+            color: #f5f5f7;
+            margin-bottom: 40px;
+        }
+
+        .connectivity-description {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.42;
+            letter-spacing: 0.012em;
+            color: #86868b;
+            margin-bottom: 16px;
+        }
+
+        .connectivity-description .highlight {
+            color: #f5f5f7;
+        }
+
+        .connectivity-description sup a {
+            color: #2997ff;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1068px) {
+            .connectivity-headline {
+                font-size: 64px;
+            }
+            .connectivity-eyebrow {
+                font-size: 21px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .connectivity-headline {
+                font-size: 40px;
+                margin-bottom: 30px;
+            }
+            .connectivity-eyebrow {
+                font-size: 17px;
+            }
+            .connectivity-description {
+                font-size: 17px;
+            }
+        }
+
+        /* Hardware Images - Stacked Vertically */
+        .connectivity-hardware {
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .connectivity-hardware-flex {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .connectivity-hardware-1,
+        .connectivity-hardware-2 {
+            width: 120%;
+            max-width: 1600px;
+            /* Ease-in: starts slow, ends fast */
+            transition: transform 0.8s cubic-bezier(0.4, 0, 1, 1);
+        }
+
+        /* Initial state - completely off screen */
+        .connectivity-hardware-1 {
+            transform: translateX(100vw); /* Top: starts from right */
+        }
+
+        .connectivity-hardware-2 {
+            transform: translateX(-100vw); /* Bottom: starts from left */
+        }
+
+        /* Animated state - centered */
+        .connectivity-hardware.animated .connectivity-hardware-1 {
+            transform: translateX(0);
+        }
+
+        .connectivity-hardware.animated .connectivity-hardware-2 {
+            transform: translateX(0);
+        }
+
+        .connectivity-hardware-1 img,
+        .connectivity-hardware-2 img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Callouts */
+        .connectivity-callouts {
+            padding-top: 40px;
+        }
+
+        .connectivity-callouts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        @media (max-width: 734px) {
+            .connectivity-callouts-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        .connectivity-callout-inner {
+            padding-top: 20px;
+            border-top: 1px solid #424245;
+        }
+
+        .callout-ports ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .callout-ports li {
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #f5f5f7;
+            padding: 4px 0;
+        }
+
+        .callout-ports li sup a {
+            color: #2997ff;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .callout-displays p {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.47;
+            color: #86868b;
+        }
+
+        .callout-displays .highlight {
+            color: #f5f5f7;
+        }
+
+        @media (max-width: 734px) {
+            .callout-ports li {
+                font-size: 17px;
+            }
+            .callout-displays p {
+                font-size: 14px;
+            }
+        }
+
+        /* ===== PRODUCT VIEWER SECTION ===== */
+        .section-product-viewer {
+            background: #161617;
+            padding-top: 80px;
+        }
+
+        .pv-viewport {
+            padding: 0 64px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1068px) {
+            .pv-viewport {
+                padding: 0 40px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .pv-viewport {
+                padding: 0 20px;
+            }
+            .section-product-viewer {
+                padding-top: 60px;
+            }
+        }
+
+        .pv-header {
+            text-align: center;
+        }
+
+        .pv-headline {
+            font-size: 64px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+            color: #f5f5f7;
+            margin: 0;
+        }
+
+        @media (max-width: 1068px) {
+            .pv-headline {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .pv-headline {
+                font-size: 32px;
+            }
+        }
+
+        .pv-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: 28px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 734px) {
+            .pv-wrapper {
+                margin: 0 10px;
+                border-radius: 20px;
+            }
+        }
+
+        .pv-component {
+            position: relative;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 1068px) {
+            .pv-component {
+                min-height: 600px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .pv-component {
+                min-height: 500px;
+                flex-direction: column;
+            }
+        }
+
+        /* Media Container */
+        .pv-media-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pv-media-item {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .pv-media-item.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pv-media-item img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Hero Video */
+        .pv-hero-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pv-hero-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .pv-hero-fallback {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .pv-hero-video.ended + .pv-hero-fallback,
+        .pv-hero-video.hidden + .pv-hero-fallback {
+            opacity: 1;
+        }
+
+        /* Feature Videos */
+        .pv-video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pv-feature-video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .pv-video-fallback {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .pv-feature-video.ended + .pv-video-fallback {
+            opacity: 1;
+        }
+
+        /* Controls */
+        .pv-controls {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        @media (max-width: 1068px) {
+            .pv-controls {
+                left: 30px;
+            }
+        }
+
+        @media (max-width: 734px) {
+            .pv-controls {
+                position: relative;
+                left: auto;
+                top: auto;
+                transform: none;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                padding: 20px;
+                order: 2;
+            }
+        }
+
+        .pv-control-item {
+            position: relative;
+        }
+
+        .pv-control-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px 8px 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            border-radius: 980px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .pv-control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .pv-control-item.active .pv-control-btn {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .pv-plus-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+        }
+
+        .pv-plus-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .pv-control-label {
+            font-size: 14px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 734px) {
+            .pv-control-btn {
+                padding: 6px 12px 6px 6px;
+            }
+            .pv-control-label {
+                font-size: 12px;
+            }
+        }
+
+        /* Color Swatches */
+        .pv-color-swatch {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .pv-color-swatch.space-black {
+            background: linear-gradient(135deg, #2e2e30 0%, #1d1d1f 100%);
+        }
+
+        .pv-color-swatch.silver {
+            background: linear-gradient(135deg, #e3e4e5 0%, #c7c8ca 100%);
+        }
+
+        /* Control Content (Expanded Panel) */
+        .pv-control-content {
+            position: absolute;
+            left: 0;
+            top: 100%;
+            margin-top: 8px;
+            width: 320px;
+            background: rgba(29, 29, 31, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 18px;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .pv-control-item.active .pv-control-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 734px) {
+            .pv-control-content {
+                position: fixed;
+                left: 50%;
+                top: auto;
+                bottom: 20px;
+                transform: translateX(-50%) translateY(10px);
+                width: calc(100vw - 40px);
+                max-width: 400px;
+            }
+
+            .pv-control-item.active .pv-control-content {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .pv-content-inner p {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+
+        .pv-content-title {
+            font-weight: 600;
+            color: #f5f5f7;
+        }
+
+        /* Color Picker */
+        .pv-color-picker {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .pv-color-option {
+            padding: 4px;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .pv-color-option:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .pv-color-option.active {
+            border-color: #2997ff;
+        }
+
+        .pv-color-option .pv-color-swatch {
+            width: 28px;
+            height: 28px;
+        }
+
+        .pv-color-current {
+            color: #f5f5f7;
+        }
+
+        /* Navigation Arrows */
+        .pv-nav-arrows {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pv-nav-prev,
+        .pv-nav-next {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .pv-nav-prev:hover,
+        .pv-nav-next:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .pv-nav-prev svg,
+        .pv-nav-next svg {
+            width: 20px;
+            height: 20px;
+            fill: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Close Button */
+        .pv-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .pv-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .pv-close-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: rgba(255, 255, 255, 0.8);
+        }
+
+        .pv-component.has-active .pv-close-btn {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ══════════════════════════════
+           DEMO DISPLAY SECTION
+           ══════════════════════════════ */
+        .demo-sec-display{padding-top:120px;background:#000}
+        .demo-viewport-content{max-width:980px;margin:0 auto;padding:0 22px}
+        .demo-section-header{max-width:692px}
+        .demo-section-eyebrow{font-size:24px;font-weight:600;line-height:1.17;letter-spacing:.007em;color:#86868b;margin:0}
+        .demo-section-headline{font-size:80px;font-weight:700;line-height:1.05;letter-spacing:-.015em;margin:6px 0 0;color:#f5f5f7}
+        .demo-t-eye-r{font-size:21px;font-weight:600;line-height:1.381;letter-spacing:.011em;color:#86868b;margin-top:16px}
+        .demo-hl{color:#f5f5f7}
+        .demo-fi{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.28,.11,.32,1),transform .8s cubic-bezier(.28,.11,.32,1)}
+        .demo-fi.demo-vis{opacity:1;transform:none}
+        .demo-d1{transition-delay:0s}.demo-d2{transition-delay:.12s}.demo-d3{transition-delay:.24s}
+
+        /* Hardware Zoom */
+        .demo-hardware-zoom{position:relative;height:500vh;margin-top:60px}
+
+        /* Copy Lockup - Fixed text overlay */
+        .demo-copy-lockup{
+            position:absolute;
+            top:0;left:0;right:0;
+            height:100%;
+            pointer-events:none;
+            z-index:10;
+        }
+        .demo-copy-container{
+            position:sticky;
+            top:0;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .demo-copy-content{
+            position:relative;
+            width:100%;
+            height:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .demo-hardware-zoom-copy{
+            position:relative;
+            z-index:2;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            gap:12px;
+            opacity:0;
+            transition:opacity .4s ease;
+        }
+        .demo-hardware-zoom-copy.demo-on{opacity:1}
+        .demo-hardware-zoom-copy p{
+            font-size:40px;font-weight:700;line-height:1.15;
+            color:#fff;text-align:center;letter-spacing:-.01em;
+            margin:0;
+        }
+        .demo-hardware-zoom-copy p span{
+            display:inline-block;
+        }
+        .demo-scrim{
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,.5);
+            opacity:0;
+            transition:opacity .4s ease;
+            z-index:1;
+        }
+        .demo-scrim.demo-on{opacity:1}
+
+        /* Scroll Container - Image */
+        .demo-scroll-container{
+            position:absolute;
+            top:0;left:0;right:0;
+            height:100%;
+        }
+        .demo-sticky-container{
+            position:sticky;
+            top:0;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+        }
+        .demo-responsive-container{
+            width:100%;
+            height:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+        .demo-hardware-container{
+            position:relative;
+            width:100vw;
+            max-width:none;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            /* 添加平滑过渡 */
+            transition: width 0.05s ease-out, height 0.05s ease-out, border-radius 0.05s ease-out;
+        }
+        .demo-screen-container{
+            position:relative;
+            width:100%;
+            height:100%;
+            overflow:hidden;
+            border-radius:0;
+            background:#000;
+            transition: border-radius 0.05s ease-out;
+        }
+        .demo-screen-container img{
+            position:relative;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            transform:scale(1.5);
+            transform-origin:center center;
+            will-change:transform;
+            transition: transform 0.05s ease-out, object-fit 0s;
+        }
+        .demo-screen-container img.demo-contain{
+            object-fit:contain;
+        }
+        
+        /* Description */
+        .demo-desc-block{padding:100px 0 60px;background:#000}
+        .demo-desc-block .demo-t-body{
+            max-width:692px;
+            font-size:21px;font-weight:600;line-height:1.381;letter-spacing:.011em;
+            color:#86868b;
+            margin:0 auto;
+            padding:0 22px;
+        }
+
+        /* Gallery */
+        .demo-gallery-sec{padding:20px 0 100px;background:#000}
+        .demo-gal-scroll{
+            overflow-x:auto;overflow-y:hidden;
+            -webkit-overflow-scrolling:touch;scrollbar-width:none;
+            padding:0 max(22px, calc((100vw - 980px)/2));
+        }
+        .demo-gal-scroll::-webkit-scrollbar{display:none}
+        .demo-gal-row{display:flex;gap:20px;width:max-content}
+        .demo-gal-card{flex-shrink:0;display:flex;flex-direction:column}
+        .demo-gal-card.demo-w{width:580px}
+        .demo-gal-card.demo-n{width:420px}
+        .demo-gal-tile{width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#1d1d1f}
+        .demo-gal-tile img{width:100%;height:100%;object-fit:cover}
+        .demo-gal-cap{padding:20px 4px 0;max-width:500px}
+        .demo-gal-cap h3{font-size:19px;font-weight:700;line-height:1.26;letter-spacing:.012em;color:#f5f5f7;margin:0 0 8px}
+        .demo-gal-cap p{font-size:14px;font-weight:400;line-height:1.43;letter-spacing:-.016em;color:#86868b;margin:0}
+        .demo-gal-foot{margin-top:10px;font-size:12px;color:#86868b;padding:0 4px}
+        .demo-padnav{display:flex;justify-content:flex-end;gap:10px;padding:20px 22px 0;max-width:1060px;margin:0 auto}
+        .demo-pad-btn{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#86868b;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+        .demo-pad-btn:hover{background:rgba(255,255,255,.16);color:#f5f5f7}
+        .demo-pad-btn svg{width:14px;height:14px;fill:currentColor}
+
+        /* ══════════════════════════════
+           DEMO CAMERA SECTION
+           ══════════════════════════════ */
+        .demo-sec-camera{padding:140px 0 120px;background:#000}
+        .demo-sec-camera .demo-hdr{max-width:692px;margin:0 auto;padding:0 22px}
+        .demo-cam-gal{margin-top:56px;max-width:980px;margin-left:auto;margin-right:auto;padding:0 22px}
+        .demo-cam-tabs{display:flex;justify-content:center;position:relative;margin-bottom:28px}
+        .demo-cam-tabs::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:rgba(255,255,255,.12)}
+        .demo-cam-tab{background:none;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#86868b;padding:8px 24px 12px;cursor:pointer;position:relative;transition:color .3s}
+        .demo-cam-tab:hover{color:#f5f5f7}
+        .demo-cam-tab.demo-act{color:#f5f5f7}
+        .demo-cam-tab.demo-act::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#f5f5f7;border-radius:1px}
+        .demo-cam-panels{border-radius:18px;overflow:hidden;background:#1d1d1f}
+        .demo-cam-panel{display:none;flex-direction:column;align-items:center}
+        .demo-cam-panel.demo-act{display:flex}
+        .demo-cam-panel .demo-media{width:100%;aspect-ratio:16/10;overflow:hidden}
+        .demo-cam-panel .demo-media img{width:100%;height:100%;object-fit:cover}
+        .demo-cam-caption{padding:20px 40px 28px;text-align:center}
+        .demo-cam-caption p{font-size:14px;line-height:1.43;letter-spacing:-.016em;color:#86868b;max-width:500px;margin:0 auto}
+
+        /* Demo Responsive */
+        @media(max-width:1068px){
+            .demo-section-headline{font-size:64px}
+            .demo-hardware-zoom-copy p{font-size:32px}
+            .demo-gal-card.demo-w{width:480px}
+            .demo-gal-card.demo-n{width:360px}
+        }
+        @media(max-width:734px){
+            .demo-section-eyebrow{font-size:19px}
+            .demo-section-headline{font-size:48px}
+            .demo-t-eye-r{font-size:17px}
+            .demo-hardware-zoom-copy p{font-size:21px;line-height:1.25}
+            .demo-gal-card.demo-w,.demo-gal-card.demo-n{width:300px}
+            .demo-gal-tile{aspect-ratio:1/1}
+            .demo-sec-display{padding-top:80px}
+            .demo-sec-camera{padding:80px 0}
+            .demo-desc-block .demo-t-body{font-size:17px}
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="section-hero">
+        <!-- Background Video/Image -->
+        <div class="hero-media-container">
+            <div class="hero-video-wrapper">
+                <video
+                    id="hero-video"
+                    class="hero-video"
+                    muted
+                    playsinline
+                    autoplay
+                    poster="https://www.apple.com/v/macbook-pro/av/images/overview/welcome/hero_startframe__fslo8k8lane6_xlarge.jpg"
+                >
+                    <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/hero/large.mp4" type="video/mp4">
+                </video>
+                <img
+                    class="hero-fallback-image"
+                    src="https://www.apple.com/v/macbook-pro/av/images/overview/welcome/hero_endframe__e4ls9pihykya_xlarge.jpg"
+                    alt="HimaxBook Pro positioned into the shape of a V, referencing the M5 chip"
+                >
+            </div>
+        </div>
+
+        <!-- Content Overlay -->
+        <div class="hero-content">
+            <!-- Bottom Left: Title & Headline -->
+            <div class="hero-text">
+                <h1 class="hero-eyebrow">Himax AI Pro</h1>
+                <p class="hero-headline">阿祖AI出海. Now<br>supercharged by M5.</p>
+            </div>
+
+            <!-- Bottom Right: Pricing & Buy Button -->
+            <div class="hero-cta">
+                <p class="hero-pricing">From $1599<br>or $133.25/mo. for 12 mo.<a href="#footnote-1">*</a></p>
+                <a href="#" class="hero-buy-btn">Buy</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HIGHLIGHTS SECTION ===== -->
+    <section class="section-highlights">
+        <header class="section-header">
+            <h2 class="section-header-headline">Get the highlights.</h2>
+        </header>
+
+        <div class="media-gallery-wrapper">
+            <div class="media-gallery">
+                <ul class="card-set" role="list">
+                    <!-- Card 1: Chip (with video animation) -->
+                    <li class="card-container media-gallery-item-chip" id="media-card-gallery-item-1">
+                        <div class="card">
+                            <div class="media-block">
+                                <video
+                                    id="chip-video"
+                                    class="chip-video"
+                                    muted
+                                    playsinline
+                                    poster="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_chip_startframe__c5gjonhc5omu_large.jpg"
+                                >
+                                    <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/highlights-chip/large.mp4" type="video/mp4">
+                                </video>
+                                <img
+                                    class="chip-fallback"
+                                    src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_chip_endframe__bxbe3wx5kl42_large.jpg"
+                                    alt="M5, M4 Pro, and M4 Max chips"
+                                >
+                            </div>
+                            <div class="caption-container">
+                                <p class="caption">M5, M4&nbsp;Pro, and M4&nbsp;Max.<br>One big, powerful family.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Card 2: AI -->
+                    <li class="card-container media-gallery-item-ai" id="media-card-gallery-item-2">
+                        <div class="card">
+                            <div class="media-block">
+                                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_ai__gx6pr9k2njyy_large.jpg" alt="A HimaxBook Pro screen showing a video getting enhanced with AI in Topaz Video">
+                            </div>
+                            <div class="caption-container">
+                                <p class="caption">A powerful platform for artificial intelligence. Smart to the&nbsp;core.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Card 3: Battery -->
+                    <li class="card-container media-gallery-item-battery" id="media-card-gallery-item-3">
+                        <div class="card">
+                            <div class="media-block">
+                                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_battery__brcrilt6v65e_large.jpg" alt="A person at an airport using their HimaxBook Pro">
+                            </div>
+                            <div class="caption-container">
+                                <p class="caption">Longest battery life ever in a Mac. Up to 24 hours. Hit the road,&nbsp;Mac.<sup class="footnote"><a href="#footnote-6">3</a></sup></p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Card 4: macOS Tahoe -->
+                    <li class="card-container media-gallery-item-liquid-glass" id="media-card-gallery-item-4">
+                        <div class="card">
+                            <div class="media-block">
+                                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_liquid_glass__b68fw5m0fv5y_large.jpg" alt="Liquid Glass Clock, Calendar, Reminders, and Weather widgets on macOS Tahoe screen over a scene of a surfer walking on the beach at sunset">
+                            </div>
+                            <div class="caption-container">
+                                <p class="caption">macOS&nbsp;Tahoe. Stunning Liquid&nbsp;Glass design, intuitive productivity tools, and a reimagined&nbsp;Spotlight.</p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Card 5: Mac + iPhone -->
+                    <li class="card-container media-gallery-item-mac-iphone" id="media-card-gallery-item-5">
+                        <div class="card">
+                            <div class="media-block">
+                                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_mac_iphone__14jes6mgxxey_large.jpg" alt="A HimaxBook Pro and iPhone side by side, HimaxBook Pro screen displays the Phone app and Live Activities from the Uber app, iPhone shows the Uber app">
+                            </div>
+                            <div class="caption-container">
+                                <p class="caption">Live&nbsp;Activities and the Phone&nbsp;app. Stay in touch without touching your&nbsp;phone.<sup class="footnote"><a href="#footnote-12">9</a></sup><sup>,</sup><sup class="footnote"><a href="#footnote-13">10</a></sup></p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gallery-controls-wrapper">
+            <div class="gallery-controls">
+                <!-- Dot Navigation -->
+                <div class="dotnav-wrapper control-element">
+                    <span class="control-background"></span>
+                    <nav class="dotnav">
+                        <ul class="dotnav-items" role="tablist" aria-label="HimaxBook Pro highlights">
+                            <li class="dotnav-item">
+                                <a class="dotnav-link current" href="#media-card-gallery-item-1" data-index="0">
+                                    <span class="visuallyhidden">M5, M4 Pro, and M4 Max chips</span>
+                                </a>
+                            </li>
+                            <li class="dotnav-item">
+                                <a class="dotnav-link" href="#media-card-gallery-item-2" data-index="1">
+                                    <span class="visuallyhidden">AI</span>
+                                </a>
+                            </li>
+                            <li class="dotnav-item">
+                                <a class="dotnav-link" href="#media-card-gallery-item-3" data-index="2">
+                                    <span class="visuallyhidden">Battery life</span>
+                                </a>
+                            </li>
+                            <li class="dotnav-item">
+                                <a class="dotnav-link" href="#media-card-gallery-item-4" data-index="3">
+                                    <span class="visuallyhidden">macOS Tahoe</span>
+                                </a>
+                            </li>
+                            <li class="dotnav-item">
+                                <a class="dotnav-link" href="#media-card-gallery-item-5" data-index="4">
+                                    <span class="visuallyhidden">Phone app and Live Activities</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <!-- Play/Pause Button -->
+                <div class="play-pause-wrapper control-element">
+                    <span class="control-background"></span>
+                    <button class="play-pause-button" aria-label="Play HimaxBook Pro highlights gallery">
+                        <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                            <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+                        </svg>
+                        <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                            <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+                        </svg>
+                        <svg class="replay-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                            <path d="m36.2448 26.6447c-1.1073 0-2.0052.8978-2.0052 2.0052 0 3.4405-2.7992 6.2397-6.2397 6.2397s-6.2397-2.7992-6.2397-6.2397 2.7992-6.2397 6.2397-6.2397c.0283 0 .0546-.0072.0825-.0083l-1.2839 1.2841c-.7833.7828-.7833 2.0526 0 2.8354.3911.3916.9047.5874 1.4177.5874s1.0266-.1958 1.4177-.5874l4.4406-4.4406c.7833-.7828.7833-2.0526 0-2.8354l-4.657-4.657c-.7823-.7833-2.0531-.7833-2.8354 0-.7833.7828-.7833 2.0526 0 2.8354l.9973.9974c-5.4561.223-9.8295 4.7189-9.8295 10.2287 0 5.6517 4.5983 10.25 10.25 10.25s10.25-4.5983 10.25-10.25c0-1.1073-.8978-2.0052-2.0052-2.0052z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MACOS SECTION ===== -->
+    <section class="section-macos">
+        <!-- Header with Video Background -->
+        <header class="macos-header" id="macos-header">
+            <div class="macos-header-media">
+                <video
+                    id="macos-hero-video"
+                    muted
+                    playsinline
+                    preload="auto"
+                    poster="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_hero_startframe__b07eiain3r42_large.jpg"
+                >
+                    <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/mac-os-hero/large.mp4" type="video/mp4">
+                </video>
+                <img
+                    class="fallback-image"
+                    src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_hero_endframe__bala98xpb336_large.jpg"
+                    alt="macOS Tahoe background"
+                >
+            </div>
+            <div class="macos-header-content">
+                <h2 class="macos-eyebrow">macOS Tahoe</h2>
+                <h3 class="macos-headline">Fresh faced. <span class="nowrap">Timelessly Mac.</span></h3>
+            </div>
+        </header>
+
+        <!-- Intro Text -->
+        <div class="macos-intro">
+            <p class="macos-intro-text">macOS&nbsp;Tahoe introduces Liquid&nbsp;Glass, a <span class="highlight">refined yet familiar look.</span> With new ways to boost your productivity, work seamlessly with iPhone, and get even more from Apple&nbsp;Intelligence, it's the most beautiful and powerful version of macOS&nbsp;yet.</p>
+            <a href="#" class="macos-intro-link">Learn more about macOS&nbsp;Tahoe →</a>
+        </div>
+
+        <!-- Gallery -->
+        <div class="macos-gallery">
+            <div class="macos-gallery-scroll">
+                <ul class="macos-gallery-items">
+                    <!-- Card 1: Liquid Glass -->
+                    <li class="macos-gallery-item wide">
+                        <div class="macos-card-caption">
+                            <h3>Liquid&nbsp;Glass. Clearly inspired.</h3>
+                            <p>A stunning new design makes the display feel even larger and unlocks more ways to personalize your experience. Take your icons from light to dark, or choose an alluring clear&nbsp;look.</p>
+                        </div>
+                        <div class="macos-card">
+                            <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_liquid_glass__gmsonqe71g6e_large.jpg" alt="Liquid Glass Weather, Podcasts, and Reminders widgets on macOS Tahoe screen">
+                            <button class="macos-card-play-btn" aria-label="Play animation">
+                                <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                                    <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+                                </svg>
+                                <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                                    <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </li>
+
+                    <!-- Card 2: Spotlight -->
+                    <li class="macos-gallery-item wide">
+                        <div class="macos-card-caption">
+                            <h3>Spotlight helps you act fast.</h3>
+                            <p>Perform hundreds of actions in Spotlight — from sending a message to taking down a note — without lifting your hands off the&nbsp;keyboard.</p>
+                        </div>
+                        <div class="macos-card">
+                            <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/spotlight_static__fe57fz3l0wmu_large.jpg" alt="Examples using Spotlight to send messages">
+                            <button class="macos-card-play-btn" aria-label="Play animation">
+                                <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                                    <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+                                </svg>
+                                <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                                    <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </li>
+
+                    <!-- Card 3: Live Translation -->
+                    <li class="macos-gallery-item">
+                        <div class="macos-card-caption">
+                            <h3>Live&nbsp;Translation speaks your language.</h3>
+                            <p>Automatically translate texts in Messages, display live translated captions in FaceTime, and get spoken translations for calls in the Phone&nbsp;app.</p>
+                        </div>
+                        <div class="macos-card">
+                            <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_live_translation__f7lp6z5fxqi6_large.jpg" alt="Live Translation in Messages">
+                        </div>
+                    </li>
+
+                    <!-- Card 4: Shortcuts -->
+                    <li class="macos-gallery-item wide">
+                        <div class="macos-card-caption">
+                            <h3>Run shortcuts automagically.</h3>
+                            <p>Boost your productivity by automatically running shortcuts at certain time of day or when you take specific actions — like organizing images based on their&nbsp;content.</p>
+                        </div>
+                        <div class="macos-card">
+                            <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_shortcuts__fhgnwz0t2rm2_large.jpg" alt="Four examples of shortcuts">
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT VIEWER SECTION ===== -->
+    <section class="section-product-viewer">
+        <div class="pv-viewport">
+            <header class="pv-header">
+                <h2 class="pv-headline">Take a closer look.</h2>
+            </header>
+        </div>
+        <div class="pv-wrapper">
+            <div class="pv-component">
+                <!-- Product Image Container -->
+                <div class="pv-media-container">
+                    <!-- Hero Video Animation -->
+                    <div class="pv-media-item pv-media-hero active">
+                        <div class="pv-hero-video-wrapper">
+                            <video
+                                id="pv-hero-video"
+                                class="pv-hero-video"
+                                muted
+                                playsinline
+                                preload="auto"
+                                poster="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_hero_startframe__eopg1bpap3au_large.jpg"
+                            >
+                                <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/pv-hero/large.mp4" type="video/mp4">
+                            </video>
+                            <img
+                                class="pv-hero-fallback"
+                                src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_hero_endframe__b69evl1aibiu_large.jpg"
+                                alt="Front view of open HimaxBook Pro in space black"
+                            >
+                        </div>
+                    </div>
+                    <div class="pv-media-item pv-media-sizes">
+                        <div class="pv-video-wrapper">
+                            <video
+                                id="pv-sizes-video"
+                                class="pv-feature-video"
+                                muted
+                                playsinline
+                                preload="auto"
+                                poster="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_sizes_startframe__dwe83vrt6w02_large.jpg"
+                            >
+                                <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/pv-sizes/large.mp4" type="video/mp4">
+                            </video>
+                            <img
+                                class="pv-video-fallback"
+                                src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_sizes_endframe__ctopsr7quh4y_large.jpg"
+                                alt="14-inch and 16-inch HimaxBook Pro side by side"
+                            >
+                        </div>
+                    </div>
+                    <div class="pv-media-item pv-media-colors-spaceblack">
+                        <img src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_colors_spaceblack__9ja3btfshpuq_large.jpg" alt="HimaxBook Pro in Space Black">
+                    </div>
+                    <div class="pv-media-item pv-media-colors-silver">
+                        <img src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_colors_silver__bnbenbl45l9e_large.jpg" alt="HimaxBook Pro in Silver">
+                    </div>
+                    <div class="pv-media-item pv-media-display">
+                        <img src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_display__ej7qlikot18i_large.jpg" alt="Liquid Retina XDR display">
+                    </div>
+                    <div class="pv-media-item pv-media-connectivity">
+                        <img src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_connectivity__gmbjtufp5jiq_large.jpg" alt="HimaxBook Pro connectivity">
+                    </div>
+                    <div class="pv-media-item pv-media-camera">
+                        <div class="pv-video-wrapper">
+                            <video
+                                id="pv-camera-video"
+                                class="pv-feature-video"
+                                muted
+                                playsinline
+                                preload="auto"
+                                poster="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_camera_startframe__cxy6dlwtc7sm_large.jpg"
+                            >
+                                <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/pv-camera/large.mp4" type="video/mp4">
+                            </video>
+                            <img
+                                class="pv-video-fallback"
+                                src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_camera_endframe__b8c7ozdw2j6q_large.jpg"
+                                alt="12MP Center Stage camera"
+                            >
+                        </div>
+                    </div>
+                    <div class="pv-media-item pv-media-audio">
+                        <div class="pv-video-wrapper">
+                            <video
+                                id="pv-audio-video"
+                                class="pv-feature-video"
+                                muted
+                                playsinline
+                                preload="auto"
+                                poster="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_audio_startframe__e2rux3lc9aye_large.jpg"
+                            >
+                                <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/pv-audio/large.mp4" type="video/mp4">
+                            </video>
+                            <img
+                                class="pv-video-fallback"
+                                src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_audio_endframe__m67zptsojuaq_large.jpg"
+                                alt="Six-speaker sound system"
+                            >
+                        </div>
+                    </div>
+                    <div class="pv-media-item pv-media-durability">
+                        <img src="https://www.apple.com/v/macbook-pro/av/images/overview/product-viewer/pv_durable__wzfinp4ce9u6_large.jpg" alt="Durable aluminum design">
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="pv-controls">
+                    <!-- Sizes -->
+                    <div class="pv-control-item" data-feature="sizes">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Sizes</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Sizes.</strong> The 14-inch model is available with the M5, M4&nbsp;Pro, or M4&nbsp;Max chip. The 16&#x2011;inch&nbsp;model is available with the M4&nbsp;Pro or M4&nbsp;Max&nbsp;chip.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="pv-control-item" data-feature="colors">
+                        <button class="pv-control-btn">
+                            <span class="pv-color-swatch space-black"></span>
+                            <span class="pv-control-label">Colors</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Colors.</strong> Available in two stunning finishes. MacBook&nbsp;Pro shown in&nbsp;<span class="pv-color-current">Space Black</span>.</p>
+                                <div class="pv-color-picker">
+                                    <button class="pv-color-option active" data-color="space-black" aria-label="Space Black">
+                                        <span class="pv-color-swatch space-black"></span>
+                                    </button>
+                                    <button class="pv-color-option" data-color="silver" aria-label="Silver">
+                                        <span class="pv-color-swatch silver"></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display -->
+                    <div class="pv-control-item" data-feature="display">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Display</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Display.</strong> The brilliant Liquid&nbsp;Retina&nbsp;XDR&nbsp;display delivers up to 1,600 nits peak HDR brightness and a 1,000,000:1 contrast ratio for stunning visuals with true blacks and bright&nbsp;highlights.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connectivity -->
+                    <div class="pv-control-item" data-feature="connectivity">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Connectivity</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Connectivity.</strong> Every MacBook&nbsp;Pro comes with three Thunderbolt&nbsp;4 or 5 ports, an HDMI port, a MagSafe&nbsp;3 port, an SDXC card slot, and a headphone jack. Connect high-speed peripherals and drive multiple external&nbsp;displays.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Camera -->
+                    <div class="pv-control-item" data-feature="camera">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Camera</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Camera.</strong> The 12MP Center Stage camera keeps you in frame as you move around. And Desk&nbsp;View lets you share your&nbsp;workspace.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mics and speakers -->
+                    <div class="pv-control-item" data-feature="audio">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Mics and speakers</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Mics and speakers.</strong> With a studio-quality three-mic array and a six-speaker sound system that supports Spatial&nbsp;Audio and Dolby&nbsp;Atmos, MacBook&nbsp;Pro brings incredible audio to any&nbsp;space.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Durability -->
+                    <div class="pv-control-item" data-feature="durability">
+                        <button class="pv-control-btn">
+                            <span class="pv-plus-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11.3" fill="none" stroke="currentColor"></circle>
+                                    <g transform="translate(7 7)" fill="currentColor">
+                                        <path d="m9 4h-3v-3c0-0.553-0.447-1-1-1s-1 0.447-1 1v3h-3c-0.553 0-1 0.447-1 1s0.447 1 1 1h3v3c0 0.553 0.447 1 1 1s1-0.447 1-1v-3h3c0.553 0 1-0.447 1-1s-0.447-1-1-1"></path>
+                                    </g>
+                                </svg>
+                            </span>
+                            <span class="pv-control-label">Durability</span>
+                        </button>
+                        <div class="pv-control-content">
+                            <div class="pv-content-inner">
+                                <p><strong class="pv-content-title">Durability.</strong> Made with 100 percent recycled aluminum in the enclosure, MacBook&nbsp;Pro is exceptionally well built and designed to&nbsp;last.</p>
+                            </div>
+                            <div class="pv-nav-arrows">
+                                <button class="pv-nav-prev" aria-label="Previous">
+                                    <svg viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
+                                </button>
+                                <button class="pv-nav-next" aria-label="Next">
+                                    <svg viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Close Button -->
+                <button class="pv-close-btn" aria-label="Close">
+                    <svg viewBox="0 0 36 36"><path d="m20.1211 18 3.4395-3.4395c.5859-.5854.5859-1.5356 0-2.1211-.5859-.5859-1.5352-.5859-2.1211 0l-3.4395 3.4395-3.4395-3.4395c-.5859-.5859-1.5352-.5859-2.1211 0-.5859.5854-.5859 1.5356 0 2.1211l3.4395 3.4395-3.4395 3.4395c-.5859.5854-.5859 1.5356 0 2.1211.293.293.6768.4395 1.0605.4395s.7676-.1465 1.0605-.4395l3.4395-3.4395 3.4395 3.4395c.293.293.6768.4395 1.0605.4395s.7676-.1465 1.0605-.4395c.5859-.5854.5859-1.5356 0-2.1211l-3.4395-3.4395z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ DEMO DISPLAY ═══════════════ -->
+    <section class="demo-sec-display">
+        <div class="demo-viewport-content">
+            <header class="demo-section-header">
+                <h2 class="demo-section-eyebrow demo-fi demo-d1">Display</h2>
+                <p class="demo-section-headline demo-fi demo-d2">Let there be&nbsp;delight.</p>
+            </header>
+        </div>
+
+        <div class="demo-hardware-zoom" id="demoHwZoom">
+            <!-- Copy Lockup - Text overlay (fixed position within sticky) -->
+            <div class="demo-copy-lockup">
+                <div class="demo-copy-container">
+                    <div class="demo-copy-content">
+                        <div class="demo-hardware-zoom-copy" id="demoSpecsText">
+                            <p><span>Up to 1,600 nits peak HDR brightness</span></p>
+                            <p><span>1,000 nits sustained HDR brightness</span></p>
+                            <p><span>1,000,000:1 contrast ratio</span></p>
+                            <p><span>Down to 1 nit brightness in dark environments</span></p>
+                            <p><span>Up to 1,000 nits SDR brightness outdoors</span></p>
+                            <p><span>1,000,000,000 colors</span></p>
+                        </div>
+                        <div class="demo-scrim" id="demoScrim"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Container -->
+            <div class="demo-scroll-container">
+                <div class="demo-sticky-container">
+                    <div class="demo-responsive-container">
+                        <div class="demo-hardware-container" id="demoScreenWrap">
+                            <div class="demo-screen-container" id="demoScreenInner">
+                                <img id="demoHeroImg"
+                                    src="https://www.apple.com/v/macbook-pro/av/images/overview/display/display_hero__dnrmwfbtmz0i_large.jpg"
+                                    alt="Colorful screen on HimaxBook Pro showcasing the vibrant Liquid Retina XDR display" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-desc-block">
+            <div class="vc">
+                <p class="demo-t-body demo-fi"><span class="demo-hl">Go from the sunniest terrace to the darkest studio</span> with more ease than ever. The eye-popping Liquid&nbsp;Retina&nbsp;XDR&nbsp;display offers up to 1,600 nits peak HDR brightness. And it provides up to 1,000 nits of brightness for SDR content in bright light so you can see what's on your screen more clearly outside. In low-light situations, it dims to 1 nit so you can work comfortably in darker&nbsp;spaces.</p>
+            </div>
+        </div>
+
+        <div class="demo-gallery-sec">
+            <div class="demo-gal-scroll" id="demoGalScroll">
+                <div class="demo-gal-row">
+                    <div class="demo-gal-card demo-w">
+                        <div class="demo-gal-tile"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/display/display_nano_texture__gq6yjr1q2x26_large.jpg" alt="Nano-texture"></div>
+                        <div class="demo-gal-cap"><h3>Nano-texture display. Fewer reflections. More clarity.</h3><p>For those who work in particularly bright spaces — whether inside or out — the nano-texture option reduces reflections to eliminate distractions while maintaining an excellent viewing&nbsp;experience.</p></div>
+                    </div>
+                    <div class="demo-gal-card demo-w">
+                        <div class="demo-gal-tile"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/display/display_edr__fqoq4jhrvvyq_large.jpg" alt="EDR"></div>
+                        <div class="demo-gal-cap"><h3>Exceptional contrast with Extreme&nbsp;Dynamic&nbsp;Range.</h3><p>MacBook&nbsp;Pro can maintain extreme brightness for HDR content, delivering outstanding contrast between the brightest brights and the blackest&nbsp;blacks.</p></div>
+                    </div>
+                    <div class="demo-gal-card demo-n">
+                        <div class="demo-gal-tile"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/display/display_promotion__c6mui8cg7tkm_large.jpg" alt="ProMotion"></div>
+                        <div class="demo-gal-cap"><h3>ProMotion. A smooth operator.</h3><p>ProMotion makes everything from scrolling to gaming superfluid and responsive, automatically adjusting to match the movement of content — with refresh rates up to 120Hz.</p></div>
+                    </div>
+                    <div class="demo-gal-card demo-w">
+                        <div class="demo-gal-tile"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/display/display_multiple__cdia69mhqe82_large.jpg" alt="Multiple displays"></div>
+                        <div class="demo-gal-cap"><h3>Multiple displays. Why limit yourself to one?</h3><p>If a project calls for larger canvases, you can connect up to two displays with M5 and M4&nbsp;Pro or up to four displays with M4&nbsp;Max.</p></div>
+                        <div class="demo-gal-foot">Trello, Quip, Mail</div>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-padnav">
+                <button class="demo-pad-btn" id="demoPadL" aria-label="Previous"><svg viewBox="0 0 36 36"><path d="m20 25c-.384 0-.768-.147-1.061-.44l-5.5-5.5a1.5 1.5 0 010-2.12l5.5-5.5a1.5 1.5 0 012.121 2.12L16.621 18l4.44 4.44a1.5 1.5 0 01-1.061 2.56z"/></svg></button>
+                <button class="demo-pad-btn" id="demoPadR" aria-label="Next"><svg viewBox="0 0 36 36"><path d="m22.56 16.94-5.508-5.5a1.5 1.5 0 00-2.116.004 1.5 1.5 0 00.004 2.12L19.384 18l-4.444 4.44a1.5 1.5 0 00-.004 2.12 1.5 1.5 0 002.116.004l5.508-5.5A1.5 1.5 0 0023 18a1.5 1.5 0 00-.44-1.06z"/></svg></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ DEMO CAMERA ═══════════════ -->
+    <section class="demo-sec-camera">
+        <div class="vc">
+            <header class="demo-hdr">
+                <h2 class="demo-t-eye demo-fi demo-d1">Camera</h2>
+                <p class="demo-t-super demo-fi demo-d2">The ultimate show and&nbsp;tell.</p>
+                <p class="demo-t-eye-r demo-fi demo-d3">The 12MP&nbsp;Center&nbsp;Stage&nbsp;camera helps you <span class="demo-hl">look sharp in any light.</span> Together with the advanced mics and speakers, it lets you take charge of the meeting from&nbsp;afar.</p>
+            </header>
+        </div>
+        <div class="demo-cam-gal demo-fi demo-d3">
+            <div class="demo-cam-tabs">
+                <button class="demo-cam-tab demo-act" data-demo-t="0">Center Stage</button>
+                <button class="demo-cam-tab" data-demo-t="1">Desk View</button>
+            </div>
+            <div class="demo-cam-panels">
+                <div class="demo-cam-panel demo-act" data-demo-p="0">
+                    <div class="demo-media"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/camera/camera_center_stage_endframe__csh0dt0fqh0m_large.jpg" alt="Center Stage"></div>
+                    <div class="demo-cam-caption"><p>Center&nbsp;Stage keeps you in frame during video calls, even as you move around or when more people join your&nbsp;frame.</p></div>
+                </div>
+                <div class="demo-cam-panel" data-demo-p="1">
+                    <div class="demo-media"><img src="https://www.apple.com/v/macbook-pro/av/images/overview/camera/camera_desk_view__brd7eu42taj6_large.jpg" alt="Desk View"></div>
+                    <div class="demo-cam-caption"><p>Desk&nbsp;View lets you share your workspace, adding a whole new dimension to make your video calls more&nbsp;engaging.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONNECTIVITY SECTION ===== -->
+    <section class="section-connectivity">
+        <div class="connectivity-content">
+            <header class="connectivity-header">
+                <h2 class="connectivity-eyebrow">Ports and Connectivity</h2>
+                <p class="connectivity-headline">Make powerful connections.</p>
+                <p class="connectivity-description">MacBook&nbsp;Pro packs an array of ports for connecting high-speed peripherals, driving high-resolution displays, or directly offloading SDXC cards. <span class="highlight">Models with the M5&nbsp;chip feature Thunderbolt 4. Models with M4&nbsp;Pro or M4&nbsp;Max feature Thunderbolt&nbsp;5,</span> which offers transfer speeds of up to 120Gb/s.<sup><a href="#footnote-51">51</a></sup></p>
+                <p class="connectivity-description">MacBook&nbsp;Pro also supports both Wi-Fi 6E<sup><a href="#footnote-52">52</a></sup> and Bluetooth 5.3 to connect to the internet and your wireless devices.</p>
+            </header>
+        </div>
+
+        <div class="connectivity-hardware" id="connectivity-hardware">
+            <div class="connectivity-hardware-flex">
+                <div class="connectivity-hardware-1">
+                    <img src="https://www.apple.com/v/macbook-pro/av/images/overview/connectivity/connections_hw_1__rboovclqj6im_large.jpg" alt="Left side: MagSafe, two Thunderbolt ports, and headphone jack">
+                </div>
+                <div class="connectivity-hardware-2">
+                    <img src="https://www.apple.com/v/macbook-pro/av/images/overview/connectivity/connections_hw_2__bwc0c562jaia_large.jpg" alt="Right side: SDXC, one Thunderbolt port, and HDMI">
+                </div>
+            </div>
+        </div>
+
+        <div class="connectivity-content">
+            <div class="connectivity-callouts">
+                <div class="connectivity-callouts-grid">
+                    <div class="connectivity-callout callout-ports">
+                        <div class="connectivity-callout-inner">
+                            <ul role="list">
+                                <li>Thunderbolt<sup><a href="#footnote-11">11</a></sup></li>
+                                <li>HDMI</li>
+                                <li>SDXC</li>
+                                <li>Headphone jack</li>
+                                <li>MagSafe</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="connectivity-callout callout-displays">
+                        <div class="connectivity-callout-inner">
+                            <p><span class="highlight">Drive external displays.</span> Connect up to two high-resolution external displays with M5 and M4&nbsp;Pro, or up to four high-resolution displays with M4&nbsp;Max.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== HERO SECTION - Only play when visible =====
+        const heroSection = document.querySelector('.section-hero');
+        const heroVideo = document.getElementById('hero-video');
+
+        if (heroVideo && heroSection) {
+            let heroVideoPlayed = false;
+
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !heroVideoPlayed) {
+                        heroVideo.play().then(() => {
+                            heroVideoPlayed = true;
+                        }).catch(e => {
+                            console.log('Hero video autoplay blocked:', e);
+                            heroVideo.classList.add('hidden');
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            heroObserver.observe(heroSection);
+
+            heroVideo.addEventListener('ended', () => {
+                heroVideo.classList.add('ended');
+            });
+        }
+
+        // ===== HIGHLIGHTS GALLERY - Only start when visible =====
+        const highlightsSection = document.querySelector('.section-highlights');
+        const dotLinks = document.querySelectorAll('.dotnav-link');
+        const cards = document.querySelectorAll('.card-container');
+        const galleryWrapper = document.querySelector('.media-gallery-wrapper');
+        const playPauseBtn = document.querySelector('.play-pause-button');
+
+        const AUTOPLAY_DURATION = 5000;
+        let currentIndex = 0;
+        let isPlaying = false; // Start paused
+        let autoplayTimer = null;
+        let isUserScrolling = false;
+        let scrollTimeout = null;
+        let highlightsInitialized = false;
+
+        document.documentElement.style.setProperty('--autoplay-duration', AUTOPLAY_DURATION + 'ms');
+
+        // Go to specific slide
+        function goToSlide(index, smooth = true, scrollGallery = true) {
+            currentIndex = index;
+
+            cards.forEach((card, i) => {
+                card.classList.remove('active');
+                if (i === index) {
+                    void card.offsetWidth;
+                    card.classList.add('active');
+                }
+            });
+
+            dotLinks.forEach((link, i) => {
+                link.classList.remove('current', 'animating');
+                if (i === index) {
+                    link.classList.add('current');
+                    void link.offsetWidth;
+                    if (isPlaying) {
+                        link.classList.add('animating');
+                    }
+                }
+            });
+
+            // Only scroll the gallery horizontally, not the page
+            if (scrollGallery && galleryWrapper) {
+                const targetCard = cards[index];
+                if (targetCard) {
+                    isUserScrolling = true;
+                    const cardRect = targetCard.getBoundingClientRect();
+                    const wrapperRect = galleryWrapper.getBoundingClientRect();
+                    const scrollLeft = galleryWrapper.scrollLeft + cardRect.left - wrapperRect.left - (wrapperRect.width - cardRect.width) / 2;
+
+                    galleryWrapper.scrollTo({
+                        left: scrollLeft,
+                        behavior: smooth ? 'smooth' : 'auto'
+                    });
+
+                    setTimeout(() => {
+                        isUserScrolling = false;
+                    }, 500);
+                }
+            }
+        }
+
+        function nextSlide() {
+            const nextIndex = (currentIndex + 1) % cards.length;
+            goToSlide(nextIndex);
+        }
+
+        function startAutoplay() {
+            stopAutoplay();
+            isPlaying = true;
+            playPauseBtn.classList.add('playing');
+            dotLinks[currentIndex].classList.add('animating');
+
+            autoplayTimer = setInterval(() => {
+                nextSlide();
+            }, AUTOPLAY_DURATION);
+        }
+
+        function stopAutoplay() {
+            isPlaying = false;
+            playPauseBtn.classList.remove('playing');
+            dotLinks.forEach(link => link.classList.remove('animating'));
+
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                stopAutoplay();
+            } else {
+                startAutoplay();
+            }
+        });
+
+        dotLinks.forEach((link, index) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToSlide(index);
+                if (isPlaying) {
+                    startAutoplay();
+                }
+            });
+        });
+
+        galleryWrapper.addEventListener('scroll', () => {
+            if (isUserScrolling) return;
+
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                let maxVisibility = 0;
+                let mostVisibleIndex = 0;
+
+                cards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    const wrapperRect = galleryWrapper.getBoundingClientRect();
+                    const visibleWidth = Math.min(rect.right, wrapperRect.right) - Math.max(rect.left, wrapperRect.left);
+                    const visibility = visibleWidth / rect.width;
+
+                    if (visibility > maxVisibility) {
+                        maxVisibility = visibility;
+                        mostVisibleIndex = index;
+                    }
+                });
+
+                if (mostVisibleIndex !== currentIndex) {
+                    currentIndex = mostVisibleIndex;
+
+                    cards.forEach((card, i) => {
+                        card.classList.remove('active');
+                        if (i === currentIndex) {
+                            void card.offsetWidth;
+                            card.classList.add('active');
+                        }
+                    });
+
+                    dotLinks.forEach((link, i) => {
+                        link.classList.remove('current', 'animating');
+                        if (i === currentIndex) {
+                            link.classList.add('current');
+                            if (isPlaying) {
+                                link.classList.add('animating');
+                            }
+                        }
+                    });
+
+                    if (isPlaying) {
+                        startAutoplay();
+                    }
+                }
+            }, 100);
+        });
+
+        // Chip video control
+        const chipVideo = document.getElementById('chip-video');
+
+        function playChipVideo() {
+            if (chipVideo) {
+                chipVideo.currentTime = 0;
+                chipVideo.classList.remove('ended', 'hidden');
+                chipVideo.play().catch(e => console.log('Video play failed:', e));
+            }
+        }
+
+        function resetChipVideo() {
+            if (chipVideo) {
+                chipVideo.pause();
+                chipVideo.currentTime = 0;
+                chipVideo.classList.add('hidden');
+            }
+        }
+
+        if (chipVideo) {
+            chipVideo.addEventListener('ended', () => {
+                chipVideo.classList.add('ended');
+            });
+        }
+
+        const originalGoToSlide = goToSlide;
+        goToSlide = function(index, smooth = true, scrollGallery = true) {
+            if (index === 0 && highlightsInitialized) {
+                playChipVideo();
+            } else {
+                resetChipVideo();
+            }
+            originalGoToSlide(index, smooth, scrollGallery);
+        };
+
+        // Only start highlights when section is visible
+        if (highlightsSection) {
+            const highlightsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !highlightsInitialized) {
+                        highlightsInitialized = true;
+                        // Don't scroll on initialization to prevent page jump
+                        goToSlide(0, false, false);
+                        startAutoplay();
+                    } else if (!entry.isIntersecting && highlightsInitialized) {
+                        stopAutoplay();
+                    } else if (entry.isIntersecting && highlightsInitialized && !isPlaying) {
+                        // Resume when coming back
+                        startAutoplay();
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            highlightsObserver.observe(highlightsSection);
+        }
+
+        // Pause on hover
+        highlightsSection.addEventListener('mouseenter', () => {
+            if (isPlaying && autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        });
+
+        highlightsSection.addEventListener('mouseleave', () => {
+            if (isPlaying && !autoplayTimer) {
+                autoplayTimer = setInterval(() => {
+                    nextSlide();
+                }, AUTOPLAY_DURATION);
+            }
+        });
+
+        // ===== MACOS VIDEO CONTROL =====
+        const macosVideo = document.getElementById('macos-hero-video');
+        const macosHeader = document.getElementById('macos-header');
+
+        if (macosVideo && macosHeader) {
+            let lastScrollY = window.scrollY;
+            let isExpanded = false;
+
+            // Expand/shrink animation based on scroll position and direction
+            const macosObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const currentScrollY = window.scrollY;
+                    const scrollingUp = currentScrollY < lastScrollY;
+                    lastScrollY = currentScrollY;
+
+                    if (entry.isIntersecting) {
+                        // Expand when scrolling into view
+                        macosHeader.classList.add('expanded');
+                        isExpanded = true;
+                        // Play video
+                        macosVideo.play().catch(e => {
+                            console.log('macOS video autoplay blocked:', e);
+                        });
+                    } else {
+                        // Only shrink when scrolling UP and leaving from top
+                        const rect = macosHeader.getBoundingClientRect();
+                        const leavingFromTop = rect.top > 0;
+
+                        if (leavingFromTop && isExpanded) {
+                            macosHeader.classList.remove('expanded');
+                            isExpanded = false;
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            macosObserver.observe(macosHeader);
+
+            // Loop the video
+            macosVideo.addEventListener('ended', () => {
+                macosVideo.currentTime = 0;
+                macosVideo.play();
+            });
+        }
+
+        // ===== CONNECTIVITY HARDWARE ANIMATION =====
+        const connectivityHardware = document.getElementById('connectivity-hardware');
+        if (connectivityHardware) {
+            let connectivityAnimated = false;
+
+            // Only start observing after first scroll
+            const startConnectivityObserver = () => {
+                const hardwareObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !connectivityAnimated) {
+                            connectivityHardware.classList.add('animated');
+                            connectivityAnimated = true;
+                        } else if (!entry.isIntersecting && connectivityAnimated) {
+                            // Check if leaving from top (scrolling up)
+                            const rect = connectivityHardware.getBoundingClientRect();
+                            if (rect.top > 0) {
+                                connectivityHardware.classList.remove('animated');
+                                connectivityAnimated = false;
+                            }
+                        }
+                    });
+                }, { threshold: 0.2 });
+
+                hardwareObserver.observe(connectivityHardware);
+            };
+
+            // Wait for user to scroll before starting observation
+            let scrollHandler = () => {
+                window.removeEventListener('scroll', scrollHandler);
+                // Small delay after scroll starts
+                setTimeout(startConnectivityObserver, 50);
+            };
+
+            window.addEventListener('scroll', scrollHandler);
+        }
+
+        // ===== PRODUCT VIEWER =====
+        const pvSection = document.querySelector('.section-product-viewer');
+        const pvComponent = document.querySelector('.pv-component');
+        const pvControls = document.querySelectorAll('.pv-control-item');
+        const pvCloseBtn = document.querySelector('.pv-close-btn');
+        const pvMediaItems = document.querySelectorAll('.pv-media-item');
+        const pvHeroVideo = document.getElementById('pv-hero-video');
+
+        // Hero video animation on scroll
+        if (pvHeroVideo && pvSection) {
+            let pvVideoPlayed = false;
+
+            const pvVideoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !pvVideoPlayed) {
+                        // Play the opening animation
+                        pvHeroVideo.currentTime = 0;
+                        pvHeroVideo.play().then(() => {
+                            pvVideoPlayed = true;
+                        }).catch(e => {
+                            console.log('Product viewer video autoplay blocked:', e);
+                            pvHeroVideo.classList.add('hidden');
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            pvVideoObserver.observe(pvSection);
+
+            // Show fallback image when video ends
+            pvHeroVideo.addEventListener('ended', () => {
+                pvHeroVideo.classList.add('ended');
+            });
+
+            // Reset video when scrolling back up (optional - for replay on re-entry)
+            const pvResetObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting && pvVideoPlayed) {
+                        const rect = pvSection.getBoundingClientRect();
+                        // Only reset if leaving from top (scrolling up past it)
+                        if (rect.top > 0) {
+                            pvVideoPlayed = false;
+                            pvHeroVideo.classList.remove('ended', 'hidden');
+                            pvHeroVideo.currentTime = 0;
+                        }
+                    }
+                });
+            }, { threshold: 0 });
+
+            pvResetObserver.observe(pvSection);
+        }
+
+        // Feature to media mapping
+        const featureMediaMap = {
+            'sizes': 'pv-media-sizes',
+            'colors': 'pv-media-colors-spaceblack',
+            'display': 'pv-media-display',
+            'connectivity': 'pv-media-connectivity',
+            'camera': 'pv-media-camera',
+            'audio': 'pv-media-audio',
+            'durability': 'pv-media-durability'
+        };
+
+        // Feature videos
+        const featureVideos = {
+            'sizes': document.getElementById('pv-sizes-video'),
+            'camera': document.getElementById('pv-camera-video'),
+            'audio': document.getElementById('pv-audio-video')
+        };
+
+        // Setup video end handlers
+        Object.values(featureVideos).forEach(video => {
+            if (video) {
+                video.addEventListener('ended', () => {
+                    video.classList.add('ended');
+                });
+            }
+        });
+
+        // Reset and play a feature video
+        function playFeatureVideo(feature) {
+            const video = featureVideos[feature];
+            if (video) {
+                video.classList.remove('ended');
+                video.currentTime = 0;
+                video.play().catch(e => {
+                    console.log('Feature video play failed:', e);
+                    video.classList.add('ended');
+                });
+            }
+        }
+
+        // Reset all feature videos
+        function resetFeatureVideos() {
+            Object.values(featureVideos).forEach(video => {
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                    video.classList.remove('ended');
+                }
+            });
+        }
+
+        // Get control items as array for navigation
+        const controlItems = Array.from(pvControls);
+        let currentActiveIndex = -1;
+
+        function showMedia(mediaClass) {
+            pvMediaItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.classList.contains(mediaClass)) {
+                    item.classList.add('active');
+                }
+            });
+
+            // When showing hero, ensure fallback is visible (don't replay video)
+            if (mediaClass === 'pv-media-hero' && pvHeroVideo) {
+                pvHeroVideo.classList.add('ended');
+            }
+        }
+
+        function activateControl(controlItem) {
+            const feature = controlItem.dataset.feature;
+            const index = controlItems.indexOf(controlItem);
+
+            // If clicking the same control, close it
+            if (controlItem.classList.contains('active')) {
+                closeAllControls();
+                return;
+            }
+
+            // Close all controls first
+            pvControls.forEach(item => item.classList.remove('active'));
+
+            // Reset all feature videos before switching
+            resetFeatureVideos();
+
+            // Activate clicked control
+            controlItem.classList.add('active');
+            currentActiveIndex = index;
+            pvComponent.classList.add('has-active');
+
+            // Show corresponding media
+            const mediaClass = featureMediaMap[feature];
+            if (mediaClass) {
+                showMedia(mediaClass);
+            }
+
+            // Play video if this feature has one
+            if (featureVideos[feature]) {
+                playFeatureVideo(feature);
+            }
+        }
+
+        function closeAllControls() {
+            pvControls.forEach(item => item.classList.remove('active'));
+            pvComponent.classList.remove('has-active');
+            currentActiveIndex = -1;
+
+            // Reset all feature videos
+            resetFeatureVideos();
+
+            // Show hero image
+            showMedia('pv-media-hero');
+        }
+
+        function navigateControl(direction) {
+            if (currentActiveIndex === -1) return;
+
+            let newIndex = currentActiveIndex + direction;
+            if (newIndex < 0) newIndex = controlItems.length - 1;
+            if (newIndex >= controlItems.length) newIndex = 0;
+
+            activateControl(controlItems[newIndex]);
+        }
+
+        // Control button click handlers
+        pvControls.forEach(controlItem => {
+            const btn = controlItem.querySelector('.pv-control-btn');
+            btn.addEventListener('click', () => {
+                activateControl(controlItem);
+            });
+
+            // Navigation arrows
+            const prevBtn = controlItem.querySelector('.pv-nav-prev');
+            const nextBtn = controlItem.querySelector('.pv-nav-next');
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navigateControl(-1);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navigateControl(1);
+                });
+            }
+        });
+
+        // Close button
+        if (pvCloseBtn) {
+            pvCloseBtn.addEventListener('click', closeAllControls);
+        }
+
+        // Color picker functionality
+        const colorOptions = document.querySelectorAll('.pv-color-option');
+        const colorCurrentLabel = document.querySelector('.pv-color-current');
+
+        colorOptions.forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const color = option.dataset.color;
+
+                // Update active state
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+
+                // Update label
+                if (colorCurrentLabel) {
+                    colorCurrentLabel.textContent = color === 'space-black' ? 'Space Black' : 'Silver';
+                }
+
+                // Show corresponding media
+                const mediaClass = color === 'space-black' ? 'pv-media-colors-spaceblack' : 'pv-media-colors-silver';
+                showMedia(mediaClass);
+            });
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.pv-control-item') && !e.target.closest('.pv-close-btn')) {
+                if (pvComponent.classList.contains('has-active')) {
+                    closeAllControls();
+                }
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!pvComponent.classList.contains('has-active')) return;
+
+            if (e.key === 'Escape') {
+                closeAllControls();
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigateControl(-1);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                navigateControl(1);
+            }
+        });
+
+        // ═══════════════════════════════════════════
+        // DEMO SECTIONS - Fade-in Observer
+        // ═══════════════════════════════════════════
+        const demoObs = new IntersectionObserver(es => {
+            es.forEach(e => { if(e.isIntersecting) e.target.classList.add('demo-vis') });
+        }, {threshold: 0.12, rootMargin: '0px 0px -50px 0px'});
+        document.querySelectorAll('.demo-fi').forEach(el => demoObs.observe(el));
+
+        // ═══════════════════════════════════════════
+        // DEMO Hardware Zoom — scroll-driven animation
+        // ═══════════════════════════════════════════
+        const demoHwZoom       = document.getElementById('demoHwZoom');
+        const demoScreenWrap   = document.getElementById('demoScreenWrap');
+        const demoScreenInner  = document.getElementById('demoScreenInner');
+        const demoHeroImg      = document.getElementById('demoHeroImg');
+        const demoScrim        = document.getElementById('demoScrim');
+        const demoSpecsText    = document.getElementById('demoSpecsText');
+
+        function demoLerp(a, b, t) { return a + (b - a) * t; }
+        function demoClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+        function demoTick() {
+            if (!demoHwZoom) return;
+
+            const rect = demoHwZoom.getBoundingClientRect();
+            const total = rect.height - window.innerHeight;
+            if (total <= 0) return;
+
+            const scrolled = -rect.top;
+            const p = demoClamp(scrolled / total, 0, 1);
+
+            let imgScale, wrapW, wrapH, bR, showSpecs, showScrim;
+
+            if (p <= 0.20) {
+                // Phase 1 (0-20%): Image stays at scale(1.5), no text
+                imgScale  = 1.5;
+                wrapW     = 100;
+                wrapH     = 100;
+                bR        = 0;
+                showSpecs = false;
+                showScrim = false;
+            } else if (p <= 0.55) {
+                // Phase 2 (20-55%): Image stays at scale(1.5), specs overlay shown
+                imgScale  = 1.5;
+                wrapW     = 100;
+                wrapH     = 100;
+                bR        = 0;
+                showSpecs = true;
+                showScrim = true;
+            } else {
+                // Phase 3 (55-100%): Image shrinks smoothly - 一次性连续动画
+                const t = (p - 0.55) / 0.45;
+
+                // Text/scrim fade out during 55-70%
+                const textFadeT = demoClamp(t / 0.333, 0, 1);
+                showSpecs = textFadeT < 0.5;
+                showScrim = textFadeT < 0.5;
+
+                // 使用 easeOutCubic 缓动让动画更平滑
+                const easeT = 1 - Math.pow(1 - t, 3);
+
+                // scale, width, height 同时平滑变化
+                imgScale = demoLerp(1.5, 1.0, easeT);
+                wrapW = demoLerp(100, 56, easeT);
+                wrapH = demoLerp(100, 56, easeT); // 高度也同步缩小
+                bR = demoLerp(0, 18, easeT);
+            }
+
+            // Apply styles
+            if (demoHeroImg) {
+                demoHeroImg.style.transform = 'scale(' + imgScale + ')';
+                // 当宽度缩小到 80vw 以下时，切换到 contain 模式让电脑完整显示
+                demoHeroImg.classList.toggle('demo-contain', wrapW < 80);
+            }
+            if (demoScreenWrap) {
+                demoScreenWrap.style.width = wrapW + 'vw';
+                demoScreenWrap.style.height = wrapH + 'vh';
+            }
+            if (demoScreenInner) {
+                demoScreenInner.style.borderRadius = bR + 'px';
+            }
+            if (demoSpecsText) demoSpecsText.classList.toggle('demo-on', showSpecs);
+            if (demoScrim) demoScrim.classList.toggle('demo-on', showScrim);
+        }
+
+        let demoTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!demoTicking) {
+                requestAnimationFrame(() => { demoTick(); demoTicking = false; });
+                demoTicking = true;
+            }
+        }, {passive: true});
+        demoTick();
+
+        // Demo Gallery paddle
+        const demoGs = document.getElementById('demoGalScroll');
+        const demoPadL = document.getElementById('demoPadL');
+        const demoPadR = document.getElementById('demoPadR');
+        if (demoPadL) demoPadL.onclick = () => demoGs.scrollBy({left: -600, behavior: 'smooth'});
+        if (demoPadR) demoPadR.onclick = () => demoGs.scrollBy({left: 600, behavior: 'smooth'});
+
+        // Demo Camera tabs
+        document.querySelectorAll('.demo-cam-tab').forEach(tab => {
+            tab.onclick = () => {
+                document.querySelectorAll('.demo-cam-tab').forEach(t => t.classList.remove('demo-act'));
+                document.querySelectorAll('.demo-cam-panel').forEach(p => p.classList.remove('demo-act'));
+                tab.classList.add('demo-act');
+                document.querySelector('.demo-cam-panel[data-demo-p="' + tab.dataset.demoT + '"]').classList.add('demo-act');
+            };
+        });
+    </script>
+</body>
+</html>

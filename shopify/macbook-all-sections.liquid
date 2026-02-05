@@ -1,0 +1,277 @@
+{% comment %}
+  MacBook Pro - All Sections Combined
+
+  OPTION 1: Use as a Section
+  - Save as: sections/macbook-landing.liquid
+  - Add to page via Theme Customizer
+
+  OPTION 2: Use as Page Template
+  - Save as: templates/page.macbook.liquid
+  - Assign to a page in Pages admin
+{% endcomment %}
+
+{{ 'macbook-landing.css' | asset_url | stylesheet_tag }}
+
+<div class="macbook-landing">
+
+  <!-- HERO SECTION -->
+  <section class="section-hero" id="hero-section">
+    <div class="hero-media-container">
+      <div class="hero-video-wrapper">
+        <video id="hero-video" class="hero-video" muted playsinline
+          poster="https://www.apple.com/v/macbook-pro/av/images/overview/welcome/hero_startframe__fslo8k8lane6_xlarge.jpg">
+          <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/hero/large.mp4" type="video/mp4">
+        </video>
+        <img class="hero-fallback-image"
+          src="https://www.apple.com/v/macbook-pro/av/images/overview/welcome/hero_endframe__e4ls9pihykya_xlarge.jpg"
+          alt="MacBook Pro">
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-eyebrow">MacBook Pro</h1>
+        <p class="hero-headline">14-inch model. Now<br>supercharged by M5.</p>
+      </div>
+      <div class="hero-cta">
+        <p class="hero-pricing">From $1599<br>or $133.25/mo. for 12 mo.*</p>
+        <a href="#" class="hero-buy-btn">Buy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS SECTION -->
+  <section class="section-highlights" id="highlights-section">
+    <header class="section-header">
+      <h2 class="section-header-headline">Get the highlights.</h2>
+    </header>
+
+    <div class="media-gallery-wrapper">
+      <div class="media-gallery">
+        <ul class="card-set" role="list">
+          <li class="card-container media-gallery-item-chip" id="media-card-gallery-item-1">
+            <div class="card">
+              <div class="media-block">
+                <video id="chip-video" class="chip-video" muted playsinline
+                  poster="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_chip_startframe__c5gjonhc5omu_large.jpg">
+                  <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/highlights-chip/large.mp4" type="video/mp4">
+                </video>
+                <img class="chip-fallback"
+                  src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_chip_endframe__bxbe3wx5kl42_large.jpg"
+                  alt="M5, M4 Pro, and M4 Max chips">
+              </div>
+              <div class="caption-container">
+                <p class="caption">M5, M4&nbsp;Pro, and M4&nbsp;Max.<br>One big, powerful family.</p>
+              </div>
+            </div>
+          </li>
+          <li class="card-container media-gallery-item-ai" id="media-card-gallery-item-2">
+            <div class="card">
+              <div class="media-block">
+                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_ai__gx6pr9k2njyy_large.jpg" alt="AI">
+              </div>
+              <div class="caption-container">
+                <p class="caption">A powerful platform for artificial intelligence. Smart to the&nbsp;core.</p>
+              </div>
+            </div>
+          </li>
+          <li class="card-container media-gallery-item-battery" id="media-card-gallery-item-3">
+            <div class="card">
+              <div class="media-block">
+                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_battery__brcrilt6v65e_large.jpg" alt="Battery">
+              </div>
+              <div class="caption-container">
+                <p class="caption">Longest battery life ever in a Mac. Up to 24 hours. Hit the road,&nbsp;Mac.</p>
+              </div>
+            </div>
+          </li>
+          <li class="card-container media-gallery-item-liquid-glass" id="media-card-gallery-item-4">
+            <div class="card">
+              <div class="media-block">
+                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_liquid_glass__b68fw5m0fv5y_large.jpg" alt="macOS Tahoe">
+              </div>
+              <div class="caption-container">
+                <p class="caption">macOS&nbsp;Tahoe. Stunning Liquid&nbsp;Glass design, intuitive productivity tools, and a reimagined&nbsp;Spotlight.</p>
+              </div>
+            </div>
+          </li>
+          <li class="card-container media-gallery-item-mac-iphone" id="media-card-gallery-item-5">
+            <div class="card">
+              <div class="media-block">
+                <img src="https://www.apple.com/v/macbook-pro/av/images/overview/highlights/highlights_mac_iphone__14jes6mgxxey_large.jpg" alt="Mac and iPhone">
+              </div>
+              <div class="caption-container">
+                <p class="caption">Live&nbsp;Activities and the Phone&nbsp;app. Stay in touch without touching your&nbsp;phone.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery-controls-wrapper">
+      <div class="gallery-controls">
+        <div class="dotnav-wrapper control-element">
+          <span class="control-background"></span>
+          <nav class="dotnav">
+            <ul class="dotnav-items" role="tablist">
+              <li class="dotnav-item"><a class="dotnav-link current" href="#media-card-gallery-item-1" data-index="0"></a></li>
+              <li class="dotnav-item"><a class="dotnav-link" href="#media-card-gallery-item-2" data-index="1"></a></li>
+              <li class="dotnav-item"><a class="dotnav-link" href="#media-card-gallery-item-3" data-index="2"></a></li>
+              <li class="dotnav-item"><a class="dotnav-link" href="#media-card-gallery-item-4" data-index="3"></a></li>
+              <li class="dotnav-item"><a class="dotnav-link" href="#media-card-gallery-item-5" data-index="4"></a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="play-pause-wrapper control-element">
+          <span class="control-background"></span>
+          <button class="play-pause-button" aria-label="Play">
+            <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+              <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+            </svg>
+            <svg class="pause-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+              <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MACOS SECTION -->
+  <section class="section-macos" id="macos-section">
+    <header class="macos-header" id="macos-header">
+      <div class="macos-header-media">
+        <video id="macos-hero-video" muted playsinline preload="auto"
+          poster="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_hero_startframe__b07eiain3r42_large.jpg">
+          <source src="https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/mac-os-hero/large.mp4" type="video/mp4">
+        </video>
+        <img class="fallback-image"
+          src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_hero_endframe__bala98xpb336_large.jpg"
+          alt="macOS Tahoe background">
+      </div>
+      <div class="macos-header-content">
+        <h2 class="macos-eyebrow">macOS Tahoe</h2>
+        <h3 class="macos-headline">Fresh faced. <span class="nowrap">Timelessly Mac.</span></h3>
+      </div>
+    </header>
+
+    <div class="macos-intro">
+      <p class="macos-intro-text">macOS&nbsp;Tahoe introduces Liquid&nbsp;Glass, a <span class="highlight">refined yet familiar look.</span> With new ways to boost your productivity, work seamlessly with iPhone, and get even more from Apple&nbsp;Intelligence, it's the most beautiful and powerful version of macOS&nbsp;yet.</p>
+      <a href="#" class="macos-intro-link">Learn more about macOS&nbsp;Tahoe →</a>
+    </div>
+
+    <div class="macos-gallery">
+      <div class="macos-gallery-scroll">
+        <ul class="macos-gallery-items">
+          <li class="macos-gallery-item wide">
+            <div class="macos-card-caption">
+              <h3>Liquid&nbsp;Glass. Clearly inspired.</h3>
+              <p>A stunning new design makes the display feel even larger and unlocks more ways to personalize your experience.</p>
+            </div>
+            <div class="macos-card">
+              <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_liquid_glass__gmsonqe71g6e_large.jpg" alt="Liquid Glass">
+              <button class="macos-card-play-btn" aria-label="Play">
+                <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                  <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+          <li class="macos-gallery-item wide">
+            <div class="macos-card-caption">
+              <h3>Spotlight helps you act fast.</h3>
+              <p>Perform hundreds of actions in Spotlight — from sending a message to taking down a note.</p>
+            </div>
+            <div class="macos-card">
+              <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/spotlight_static__fe57fz3l0wmu_large.jpg" alt="Spotlight">
+              <button class="macos-card-play-btn" aria-label="Play">
+                <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+                  <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+                </svg>
+              </button>
+            </div>
+          </li>
+          <li class="macos-gallery-item">
+            <div class="macos-card-caption">
+              <h3>Live&nbsp;Translation speaks your language.</h3>
+              <p>Automatically translate texts in Messages, display live translated captions in FaceTime.</p>
+            </div>
+            <div class="macos-card">
+              <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_live_translation__f7lp6z5fxqi6_large.jpg" alt="Live Translation">
+            </div>
+          </li>
+          <li class="macos-gallery-item wide">
+            <div class="macos-card-caption">
+              <h3>Run shortcuts automagically.</h3>
+              <p>Boost your productivity by automatically running shortcuts at certain times of day.</p>
+            </div>
+            <div class="macos-card">
+              <img src="https://www.apple.com/v/macbook-pro/av/images/overview/macos/macos_shortcuts__fhgnwz0t2rm2_large.jpg" alt="Shortcuts">
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECTIVITY SECTION -->
+  <section class="section-connectivity" id="connectivity-section">
+    <div class="connectivity-content">
+      <header class="connectivity-header">
+        <h2 class="connectivity-eyebrow">Ports and Connectivity</h2>
+        <p class="connectivity-headline">Make powerful connections.</p>
+        <p class="connectivity-description">MacBook&nbsp;Pro packs an array of ports for connecting high-speed peripherals, driving high-resolution displays, or directly offloading SDXC cards. <span class="highlight">Models with the M5&nbsp;chip feature Thunderbolt 4. Models with M4&nbsp;Pro or M4&nbsp;Max feature Thunderbolt&nbsp;5,</span> which offers transfer speeds of up to 120Gb/s.</p>
+        <p class="connectivity-description">MacBook&nbsp;Pro also supports both Wi-Fi 6E and Bluetooth 5.3 to connect to the internet and your wireless devices.</p>
+      </header>
+    </div>
+
+    <div class="connectivity-hardware" id="connectivity-hardware">
+      <div class="connectivity-hardware-flex">
+        <div class="connectivity-hardware-1">
+          <img src="https://www.apple.com/v/macbook-pro/av/images/overview/connectivity/connections_hw_1__rboovclqj6im_large.jpg" alt="Left side ports">
+        </div>
+        <div class="connectivity-hardware-2">
+          <img src="https://www.apple.com/v/macbook-pro/av/images/overview/connectivity/connections_hw_2__bwc0c562jaia_large.jpg" alt="Right side ports">
+        </div>
+      </div>
+    </div>
+
+    <div class="connectivity-content">
+      <div class="connectivity-callouts">
+        <div class="connectivity-callouts-grid">
+          <div class="connectivity-callout callout-ports">
+            <div class="connectivity-callout-inner">
+              <ul role="list">
+                <li>Thunderbolt</li>
+                <li>HDMI</li>
+                <li>SDXC</li>
+                <li>Headphone jack</li>
+                <li>MagSafe</li>
+              </ul>
+            </div>
+          </div>
+          <div class="connectivity-callout callout-displays">
+            <div class="connectivity-callout-inner">
+              <p><span class="highlight">Drive external displays.</span> Connect up to two high-resolution external displays with M5 and M4&nbsp;Pro, or up to four high-resolution displays with M4&nbsp;Max.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="{{ 'macbook-landing.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MacBook Landing Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "MacBook Landing Page"
+    }
+  ]
+}
+{% endschema %}

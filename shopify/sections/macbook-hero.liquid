@@ -1,0 +1,276 @@
+{% comment %}
+  MacBook Pro Hero Section for Shopify
+  Add this file to: sections/macbook-hero.liquid
+{% endcomment %}
+
+<style>
+  .section-hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    background: #000;
+    overflow: hidden;
+  }
+
+  .hero-media-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-video {
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .hero-fallback-image {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .hero-video.ended + .hero-fallback-image,
+  .hero-video.hidden + .hero-fallback-image {
+    opacity: 1;
+  }
+
+  .hero-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 64px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 2;
+  }
+
+  @media (max-width: 1068px) {
+    .hero-content {
+      padding: 0 40px 50px;
+    }
+  }
+
+  @media (max-width: 734px) {
+    .hero-content {
+      padding: 0 20px 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  }
+
+  .hero-text {
+    max-width: 500px;
+  }
+
+  .hero-eyebrow {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.011em;
+    color: #f5f5f7;
+    margin-bottom: 4px;
+  }
+
+  .hero-headline {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.003em;
+    color: #f5f5f7;
+  }
+
+  @media (max-width: 1068px) {
+    .hero-eyebrow { font-size: 19px; }
+    .hero-headline { font-size: 40px; }
+  }
+
+  @media (max-width: 734px) {
+    .hero-eyebrow { font-size: 17px; }
+    .hero-headline { font-size: 28px; }
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 12px 12px 12px 20px;
+    border-radius: 980px;
+  }
+
+  .hero-pricing {
+    font-size: 14px;
+    line-height: 1.43;
+    color: #f5f5f7;
+    white-space: nowrap;
+  }
+
+  .hero-buy-btn {
+    display: inline-block;
+    background: #0071e3;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .hero-buy-btn:hover {
+    background: #0077ed;
+  }
+
+  @media (max-width: 734px) {
+    .hero-cta {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<section class="section-hero" id="hero-section">
+  <div class="hero-media-container">
+    <div class="hero-video-wrapper">
+      <video
+        id="hero-video"
+        class="hero-video"
+        muted
+        playsinline
+        poster="{{ section.settings.video_poster | img_url: 'master' }}"
+      >
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+      <img
+        class="hero-fallback-image"
+        src="{{ section.settings.fallback_image | img_url: 'master' }}"
+        alt="{{ section.settings.headline }}"
+      >
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-eyebrow">{{ section.settings.eyebrow }}</h1>
+      <p class="hero-headline">{{ section.settings.headline }}</p>
+    </div>
+
+    <div class="hero-cta">
+      <p class="hero-pricing">{{ section.settings.pricing_text }}</p>
+      <a href="{{ section.settings.button_link }}" class="hero-buy-btn">{{ section.settings.button_text }}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const heroSection = document.getElementById('hero-section');
+    const heroVideo = document.getElementById('hero-video');
+
+    if (heroVideo && heroSection) {
+      let heroVideoPlayed = false;
+
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !heroVideoPlayed) {
+            heroVideo.play().then(() => {
+              heroVideoPlayed = true;
+            }).catch(e => {
+              console.log('Hero video autoplay blocked:', e);
+              heroVideo.classList.add('hidden');
+            });
+          }
+        });
+      }, { threshold: 0.3 });
+
+      heroObserver.observe(heroSection);
+
+      heroVideo.addEventListener('ended', () => {
+        heroVideo.classList.add('ended');
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "MacBook Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "MacBook Pro"
+    },
+    {
+      "type": "textarea",
+      "id": "headline",
+      "label": "Headline",
+      "default": "14-inch model. Now supercharged by M5."
+    },
+    {
+      "type": "text",
+      "id": "pricing_text",
+      "label": "Pricing Text",
+      "default": "From $1599 or $133.25/mo. for 12 mo.*"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Buy"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "default": "https://www.apple.com/105/media/us/macbook-pro/2025/785e1bc4-d1bd-4cf4-b1b3-94b9411c9e74/anim/hero/large.mp4"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video Poster Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Fallback Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MacBook Hero"
+    }
+  ]
+}
+{% endschema %}
